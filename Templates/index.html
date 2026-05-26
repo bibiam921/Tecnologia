@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center">🏢 Panel Principal</h2>
+
+<div class="row text-center mt-4">
+
+    <div class="col-md-3">
+        <a href="/clientes" class="btn btn-outline-primary w-100">👤 Clientes</a>
+    </div>
+
+    <div class="col-md-3">
+        <a href="/productos" class="btn btn-outline-success w-100">📦 Productos</a>
+    </div>
+
+    <div class="col-md-3">
+        <a href="/ventas" class="btn btn-outline-warning w-100">💰 Ventas</a>
+    </div>
+
+    <div class="col-md-3">
+        <a href="/dashboard" class="btn btn-outline-dark w-100">📊 Dashboard</a>
+    </div>
+
+</div>
+
+{% endblock %}

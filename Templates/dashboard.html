@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">📊 Dashboard Administrador</h2>
+
+<!-- TARJETAS -->
+<div class="row text-center">
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white p-3 shadow">
+            <h5>👤 Clientes</h5>
+            <h2>{{ resumen.clientes or 0 }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success text-white p-3 shadow">
+            <h5>📦 Productos</h5>
+            <h2>{{ resumen.productos or 0 }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-warning text-dark p-3 shadow">
+            <h5>💰 Ventas</h5>
+            <h2>{{ resumen.ventas or 0 }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-dark text-white p-3 shadow">
+            <h5>💵 Ingresos</h5>
+            <h2>$ {{ resumen.ingresos or 0 }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<!-- GRÁFICAS -->
+<div class="row">
+
+    <div class="col-md-6">
+        <h5>📊 Ventas por Producto</h5>
+        <canvas id="grafica1"></canvas>
+    </div>
+
+    <div class="col-md-6">
+        <h5>💰 Ingresos por Producto</h5>
+        <canvas id="grafica2"></canvas>
+    </div>
+
+</div>
+
+<hr>
+
+<!-- TABLA -->
+<h4 class="mt-4">📋 Ventas Recientes</h4>
+
+<div class="table-responsive">
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Cliente</th>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Fecha</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for v in recientes %}
+        <tr>
+            <td>{{ v.cliente }}</td>
+            <td>{{ v.producto }}</td>
+            <td>{{ v.cantidad }}</td>
+            <td>{{ v.fecha_venta }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+</div>
+
+<!-- CHARTS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    let ventas = {{ ventas_prod | tojson | safe }};
+    let ingresos = {{ ingresos_prod | tojson | safe }};
+
+    ventas = ventas || [];
+    ingresos = ingresos || [];
+
+    let labels1 = ventas.map(v => v.producto);
+    let data1 = ventas.map(v => v.total);
+
+    let labels2 = ingresos.map(v => v.producto);
+    let data2 = ingresos.map(v => v.total);
+
+    new Chart(document.getElementById("grafica1"), {
+        type: 'bar',
+        data: {
+            labels: labels1,
+            datasets: [{
+                label: 'Cantidad Vendida',
+                data: data1
+            }]
+        }
+    });
+
+    new Chart(document.getElementById("grafica2"), {
+        type: 'pie',
+        data: {
+            labels: labels2,
+            datasets: [{
+                label: 'Ingresos',
+                data: data2
+            }]
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

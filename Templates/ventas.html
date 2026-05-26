@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">💰 Ventas</h2>
+
+<!-- 🔔 MENSAJES -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  {% endfor %}
+{% endwith %}
+
+<!-- 🧾 FORMULARIO -->
+<div class="card p-4 mb-4">
+
+<form action="/guardar_venta" method="POST">
+
+    <label>Cliente</label>
+    <select name="cliente_id" class="form-control mb-2" required>
+        {% for c in clientes %}
+        <option value="{{ c.cliente_id }}">{{ c.nombre }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Producto</label>
+    <select name="producto_id" id="producto" class="form-control mb-2" required onchange="cargarPrecio()">
+        {% for p in productos %}
+        <option value="{{ p.producto_id }}" data-precio="{{ p.precio }}" data-stock="{{ p.stock }}">
+            {{ p.nombre }} - Stock: {{ p.stock }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Cantidad</label>
+    <input type="number" id="cantidad" name="cantidad" class="form-control mb-2" oninput="calcularTotal()" required>
+
+    <label>Precio Unitario</label>
+    <input type="text" id="precio" class="form-control mb-2" readonly>
+
+    <label>Total</label>
+    <input type="text" id="total" class="form-control mb-2" readonly>
+
+    <button class="btn btn-success w-100">Registrar Venta</button>
+
+</form>
+
+</div>
+
+<!-- 📋 TABLA -->
+<div class="card p-3 shadow">
+<table class="table table-bordered">
+
+<thead class="table-dark">
+<tr>
+    <th>ID</th>
+    <th>Cliente</th>
+    <th>Producto</th>
+    <th>Cantidad</th>
+    <th>Precio</th>
+    <th>Fecha</th>
+</tr>
+</thead>
+
+<tbody>
+{% for v in ventas %}
+<tr>
+    <td>{{ v.venta_id }}</td>
+    <td>{{ v.cliente }}</td>
+    <td>{{ v.producto }}</td>
+    <td>{{ v.cantidad }}</td>
+    <td>{{ v.precio_unitario }}</td>
+    <td>{{ v.fecha_venta }}</td>
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+</div>
+
+<!-- JS -->
+<script>
+function cargarPrecio(){
+    let select = document.getElementById("producto");
+    let precio = select.options[select.selectedIndex].dataset.precio;
+    document.getElementById("precio").value = precio;
+    calcularTotal();
+}
+
+function calcularTotal(){
+    let precio = parseFloat(document.getElementById("precio").value) || 0;
+    let cantidad = parseInt(document.getElementById("cantidad").value) || 0;
+
+    document.getElementById("total").value = precio * cantidad;
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">📦 Gestión de Productos</h2>
+
+<!-- 🔔 MENSAJES -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  {% endfor %}
+{% endwith %}
+
+<!-- 📝 FORMULARIO -->
+<div class="card p-4 shadow mb-4">
+<form action="/guardar_producto" method="POST">
+
+    <input name="nombre" class="form-control mb-2" placeholder="Nombre" required>
+
+    <input name="descripcion" class="form-control mb-2" placeholder="Descripción">
+
+    <input name="precio" type="number" class="form-control mb-2" placeholder="Precio" required>
+
+    <input name="stock" type="number" class="form-control mb-2" placeholder="Stock" required>
+
+    <input name="categoria" class="form-control mb-2" placeholder="Categoría">
+
+    <button class="btn btn-success w-100">Guardar Producto</button>
+
+</form>
+</div>
+
+<!-- 🔍 BUSCADOR -->
+<input type="text" id="buscarProducto" class="form-control mb-3" placeholder="Buscar producto...">
+
+<!-- 📋 TABLA -->
+<div class="card shadow p-3">
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+<tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Descripción</th>
+    <th>Precio</th>
+    <th>Stock</th>
+    <th>Categoría</th>
+    <th>Acciones</th>
+</tr>
+</thead>
+
+<tbody id="tablaProductos">
+{% include 'tabla_productos.html' %}
+</tbody>
+
+</table>
+</div>
+
+<!-- 🪟 MODAL EDITAR -->
+<div class="modal fade" id="modalEditar">
+<div class="modal-dialog">
+<div class="modal-content">
+
+<form action="/actualizar_producto" method="POST">
+
+<div class="modal-body">
+
+<input type="hidden" id="id" name="id">
+
+<input id="nombre" name="nombre" class="form-control mb-2" placeholder="Nombre" required>
+
+<input id="descripcion" name="descripcion" class="form-control mb-2" placeholder="Descripción">
+
+<input id="precio" name="precio" class="form-control mb-2" required>
+
+<input id="stock" name="stock" class="form-control mb-2" required>
+
+<input id="categoria" name="categoria" class="form-control mb-2">
+
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+<button class="btn btn-primary">Actualizar</button>
+</div>
+
+</form>
+
+</div>
+</div>
+</div>
+
+{% endblock %}

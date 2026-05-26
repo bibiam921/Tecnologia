@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Medias Técnicas - Tarjetas para Mural</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #d0d0d0; font-family: "Open Sans", sans-serif; }
+
+    .print-instructions {
+      background: #1a1a2e; color: #fff; text-align: center;
+      padding: 16px; font-family: "Montserrat", sans-serif; font-size: 13px; letter-spacing: 1px;
+    }
+    .print-instructions strong { color: #f4a261; }
+    .print-btn {
+      display: inline-block; margin-top: 10px; background: #e63946; color: #fff;
+      font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 13px;
+      padding: 8px 28px; border-radius: 4px; cursor: pointer; border: none; letter-spacing: 1px;
+    }
+
+    .page {
+      width: 210mm; height: 297mm; margin: 16px auto; background: #fff;
+      display: flex; align-items: stretch; justify-content: center;
+      page-break-after: always; overflow: hidden;
+    }
+
+    .card {
+      width: 100%; height: 100%; padding: 12mm 14mm 10mm;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+
+    .card-sistemas  { background: #DBEAFE; border-left: 18px solid #1565C0; border-top: 18px solid #1565C0; }
+    .card-cocina    { background: #FDE8E4; border-left: 18px solid #BF360C; border-top: 18px solid #BF360C; }
+    .card-marketing { background: #DCFCE7; border-left: 18px solid #2E7D32; border-top: 18px solid #2E7D32; }
+    .card-admin     { background: #F3E5F5; border-left: 18px solid #6A1B9A; border-top: 18px solid #6A1B9A; }
+
+    /* HEADER: logo izquierda | badge+titulo derecha */
+    .card-header {
+      display: flex; align-items: center; gap: 16px;
+      padding-bottom: 12px; margin-bottom: 10px; flex-shrink: 0;
+    }
+    .card-sistemas  .card-header { border-bottom: 4px solid #1565C0; }
+    .card-cocina    .card-header { border-bottom: 4px solid #BF360C; }
+    .card-marketing .card-header { border-bottom: 4px solid #2E7D32; }
+    .card-admin     .card-header { border-bottom: 4px solid #6A1B9A; }
+
+    .logo-inst {
+      width: 85px; height: 85px; object-fit: contain; flex-shrink: 0;
+    }
+
+    .header-center {
+      display: flex; align-items: center; gap: 14px; flex: 1;
+    }
+
+    .badge {
+      width: 80px; height: 80px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 44px; flex-shrink: 0;
+    }
+    .card-sistemas  .badge { background: #1565C0; }
+    .card-cocina    .badge { background: #BF360C; }
+    .card-marketing .badge { background: #2E7D32; }
+    .card-admin     .badge { background: #6A1B9A; }
+
+    .titulo-bloque { display: flex; flex-direction: column; gap: 3px; }
+
+    .tecnica-label {
+      font-family: "Montserrat", sans-serif; font-size: 13px;
+      font-weight: 700; letter-spacing: 5px; text-transform: uppercase;
+    }
+    .card-sistemas  .tecnica-label { color: #1565C0; }
+    .card-cocina    .tecnica-label { color: #BF360C; }
+    .card-marketing .tecnica-label { color: #2E7D32; }
+    .card-admin     .tecnica-label { color: #6A1B9A; }
+
+    .card-title {
+      font-family: "Montserrat", sans-serif; font-weight: 900;
+      font-size: 58px; color: #0a0a0a; line-height: 1; letter-spacing: -1px;
+    }
+    .card-title-sm { font-size: 38px; line-height: 1.1; }
+
+    .card-desc {
+      font-size: 19px; color: #111; font-weight: 800;
+      line-height: 1.6; margin-bottom: 10px; flex-shrink: 0;
+    }
+
+    .skills-block { flex: 1; display: flex; flex-direction: column; }
+
+    .skills-title {
+      font-family: "Montserrat", sans-serif; font-size: 13px;
+      font-weight: 900; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .card-sistemas  .skills-title { color: #1565C0; }
+    .card-cocina    .skills-title { color: #BF360C; }
+    .card-marketing .skills-title { color: #2E7D32; }
+    .card-admin     .skills-title { color: #6A1B9A; }
+
+    .skills { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+
+    .skill-item {
+      font-size: 18px; color: #0a0a0a; font-weight: 800;
+      display: flex; align-items: center; gap: 14px;
+      background: #fff; padding: 10px 18px;
+      border-radius: 0 8px 8px 0; flex: 1;
+    }
+    .skills-6 .skill-item { font-size: 15px; padding: 7px 14px; }
+
+    .card-sistemas  .skill-item { border-left: 8px solid #1565C0; }
+    .card-cocina    .skill-item { border-left: 8px solid #BF360C; }
+    .card-marketing .skill-item { border-left: 8px solid #2E7D32; }
+    .card-admin     .skill-item { border-left: 8px solid #6A1B9A; }
+
+    .skill-icon { font-size: 7rem; flex-shrink: 0; }
+    .skills-6 .skill-icon { font-size: 7rem }
+
+    .corner-deco {
+      position: absolute; bottom: -10px; right: -10px;
+      width: 120px; height: 120px; opacity: 0.8; border-radius: 120px 0 0 0;
+    }
+    .card-sistemas  .corner-deco { background: #1565C0; }
+    .card-cocina    .corner-deco { background: #BF360C; }
+    .card-marketing .corner-deco { background: #2E7D32; }
+    .card-admin     .corner-deco { background: #6A1B9A; }
+
+    @media print {
+      .print-instructions { display: none; }
+      body { background: #fff; }
+      .page { margin: 0; width: 100vw; height: 100vh; page-break-after: always; break-after: page; }
+      @page { size: A4; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+
+
+<!-- TARJETA 1: SISTEMAS -->
+<div class="page"><div class="card card-sistemas">
+  <div class="card-header">
+    <img class="logo-inst" src="data:image/jpeg;base64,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" alt="Logo">
+    <div class="header-center">
+      <div class="badge">💻</div>
+      <div class="titulo-bloque">
+        <span class="tecnica-label">Media Técnica</span>
+        <span class="card-title">SISTEMAS</span>
+      </div>
+    </div>
+  </div>
+  <p class="card-desc">Forma técnicos en tecnología, programación y soporte informático para el mundo digital actual.</p>
+  <div class="skills-block">
+    <div class="skills-title">Lo que aprenderás:</div>
+    <div class="skills skills-6">
+      <div class="skill-item"><span class="skill-icon ">🖥️</span> Ensamble, desensamble y mantenimiento de computadores</div>
+      <div class="skill-item"><span class="skill-icon">👩‍💻</span> Programación y desarrollo de software</div>
+      <div class="skill-item"><span class="skill-icon">🧠</span> Inteligencia Artificial y Machine Learning</div>
+      <div class="skill-item"><span class="skill-icon">🤖</span> Robótica y automatización</div>
+      <div class="skill-item"><span class="skill-icon">🌐</span> Redes, ciberseguridad y bases de datos</div>
+    </div>
+  </div>
+  <div class="corner-deco"></div>
+</div></div>
+
+    
+  </div>
+  <div class="corner-deco"></div>
+</div></div>
+
+</body>
+</html>

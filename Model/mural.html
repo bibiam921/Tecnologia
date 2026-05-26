@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mural - Íconos y Frases Motivacionales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #ccc; font-family: "Montserrat", sans-serif; }
+
+   
+    
+
+    
+
+    .sheet {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: space-between;
+      padding: 14mm 12mm 12mm;
+      position: relative; overflow: hidden;
+    }
+
+    /* Colores */
+    .s-sistemas  { background: #DBEAFE; border-top: 20px solid #1565C0; border-bottom: 8px solid #1565C0; }
+    .s-cocina    { background: #FDE8E4; border-top: 20px solid #BF360C; border-bottom: 8px solid #BF360C; }
+    .s-marketing { background: #DCFCE7; border-top: 20px solid #2E7D32; border-bottom: 8px solid #2E7D32; }
+    .s-admin     { background: #F3E5F5; border-top: 20px solid #6A1B9A; border-bottom: 8px solid #6A1B9A; }
+
+    /* Logo arriba */
+    
+
+    /* Etiqueta modalidad */
+    .modalidad-label {
+      font-size: 13px; font-weight: 700; letter-spacing: 5px;
+      text-transform: uppercase; margin-top: 4px;
+    }
+    .s-sistemas  .modalidad-label { color: #1565C0; }
+    .s-cocina    .modalidad-label { color: #BF360C; }
+    .s-marketing .modalidad-label { color: #2E7D32; }
+    .s-admin     .modalidad-label { color: #6A1B9A; }
+
+    /* Ícono central GIGANTE */
+    .icon-central {
+      font-size: 400px;
+      line-height: 1;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.15));
+      flex-shrink: 0;
+      padding: 10rem;
+    }
+
+    /* Nombre modalidad */
+    .nombre-modalidad {
+      font-size: 52px; font-weight: 900; color: #0a0a0a;
+      letter-spacing: -1px; text-align: center; line-height: 1;
+    }
+    .nombre-sm { font-size: 34px; line-height: 1.1; }
+
+    /* Frase motivacional */
+    .frase-box {
+      width: 100%;
+      padding: 20px 26px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .s-sistemas  .frase-box { background: #1565C0; }
+    .s-cocina    .frase-box { background: #BF360C; }
+    .s-marketing .frase-box { background: #2E7D32; }
+    .s-admin     .frase-box { background: #6A1B9A; }
+
+    .frase-texto {
+      font-size: 28px; font-weight: 800; color: #ffffff;
+      line-height: 1.8; font-family: "Open Sans", sans-serif;
+      font-style: italic;
+    }
+
+    .frase-autor {
+      font-size: 13px; font-weight: 700; color: rgba(14, 1, 1, 0.7);
+      margin-top: 8px; letter-spacing: 2px; text-transform: uppercase;
+    }
+
+    /* Decoración fondo */
+    .deco-circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.05;
+    }
+    .s-sistemas  .deco-circle { background: #1565C0; }
+    .s-cocina    .deco-circle { background: #BF360C; }
+    .s-marketing .deco-circle { background: #2E7D32; }
+    .s-admin     .deco-circle { background: #6A1B9A; }
+    .deco1 { width: 300px; height: 300px; top: -80px; right: -80px; }
+    .deco2 { width: 200px; height: 200px; bottom: 60px; left: -60px; }
+
+    @media print {
+      .print-instructions { display: none; }
+      body { background: #fff; }
+      .page { margin: 0; width: 100vw; height: 100vh; page-break-after: always; break-after: page; }
+      @page { size: A4; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+
+
+<!-- ══ SISTEMAS ══ -->
+<div class="page"><div class="sheet s-sistemas">
+  <div class="deco-circle deco1"></div>
+  <div class="deco-circle deco2"></div>
+  <div class="icon-central">💻</div>
+  <div class="frase-box">
+    <div class="frase-texto">"La tecnología es la herramienta más poderosa<br>para cambiar el mundo."</div>
+    <div class="frase-autor">— Tu futuro digital empieza aquí</div>
+  </div>
+</div></div>
+
+<!-- ══ COCINA ══ -->
+<div class="page"><div class="sheet s-cocina">
+  <div class="deco-circle deco1"></div>
+  <div class="deco-circle deco2"></div>
+  <div class="icon-central">🍳</div>
+  
+  <div class="frase-box">
+    <div class="frase-texto">"La cocina es el arte de convertir<br>ingredientes en experiencias inolvidables."</div>
+    <div class="frase-autor">— Tu vocación gastronómica empieza aquí</div>
+  </div>
+</div></div>
+
+<!-- ══ MARKETING ══ -->
+<div class="page"><div class="sheet s-marketing">
+  <div class="deco-circle deco1"></div>
+  <div class="deco-circle deco2"></div>
+<div class="icon-central">📊</div>
+ 
+  <div class="frase-box">
+    <div class="frase-texto">"Las grandes marcas no se construyen<br>con productos, se construyen con ideas."</div>
+    <div class="frase-autor">— Tu carrera comercial empieza aquí</div>
+  </div>
+</div></div>
+
+<!-- ══ ASISTENCIA ADMINISTRATIVA ══ -->
+<div class="page"><div class="sheet s-admin">
+  <div class="deco-circle deco1"></div>
+  <div class="deco-circle deco2"></div>
+  <div class="icon-central">📋</div>
+  
+  <div class="frase-box">
+    <div class="frase-texto">"Una organización eficiente<br>es la base del éxito empresarial."</div>
+    <div class="frase-autor">— Tu carrera administrativa empieza aquí</div>
+  </div>
+</div></div>
+
+</body>
+</html>

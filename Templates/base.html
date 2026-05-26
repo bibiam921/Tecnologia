@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Gestión</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+        }
+
+        .card-menu {
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .card-menu:hover {
+            transform: scale(1.05);
+        }
+
+        .user-box {
+            color: white;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">🏢 Sistema</a>
+
+        <div class="d-flex align-items-center gap-3">
+
+            <!-- 👤 Usuario logueado -->
+            {% if session.get('user') %}
+                <span class="user-box">
+                    👤 {{ session.get('user') }} ({{ session.get('rol') }})
+                </span>
+
+                <a href="/logout" class="btn btn-danger btn-sm">
+                    🚪 Salir
+                </a>
+            {% else %}
+                <a href="/login" class="btn btn-success btn-sm">
+                    🔐 Login
+                </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    {% block content %}
+
+    <h2 class="text-center mb-4">📊 Panel Principal</h2>
+
+    <div class="row text-center">
+
+        <!-- 👮 ADMIN ONLY -->
+        {% if session.get('rol') == 'admin' %}
+
+        <div class="col-md-3 mb-3">
+            <a href="/clientes" class="text-decoration-none">
+                <div class="card card-menu p-3 bg-primary text-white">
+                    👤 Clientes
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <a href="/productos" class="text-decoration-none">
+                <div class="card card-menu p-3 bg-success text-white">
+                    📦 Productos
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <a href="/ventas" class="text-decoration-none">
+                <div class="card card-menu p-3 bg-warning text-dark">
+                    💰 Ventas
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <a href="/dashboard" class="text-decoration-none">
+                <div class="card card-menu p-3 bg-dark text-white">
+                    📊 Dashboard
+                </div>
+            </a>
+        </div>
+
+        {% else %}
+
+        <!-- 👤 USUARIO NORMAL -->
+        <div class="col-md-4 mb-3">
+            <a href="/productos" class="text-decoration-none">
+                <div class="card card-menu p-3 bg-success text-white">
+                    📦 Ver Productos
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <a href="/ventas" class="text-decoration-none">
+                <div class="card card-menu p-3 bg-warning text-dark">
+                    🛒 Mis Compras
+                </div>
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    {% endblock %}
+
+</div>
+
+</body>
+</html>
